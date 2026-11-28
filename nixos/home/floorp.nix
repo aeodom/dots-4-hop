@@ -30,7 +30,7 @@ in
     genericName = "Web Browser";
     comment = "Browse the web";
     exec = "floorp %U";
-    icon = localIcon "floorp.png";
+    icon = localIcon "floorp.svg";
     terminal = false;
     categories = [ "Network" "WebBrowser" ];
     mimeType = [

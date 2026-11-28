@@ -18,7 +18,7 @@ order = [ "bar_2", "bar" ]
     thickness = 10
 
     [bar.bar_2]
-    center = []
+    center = [ "group:g1" ]
     enabled = true
     end = [
         "wallpaper",
@@ -35,13 +35,8 @@ order = [ "bar_2", "bar" ]
         "battery",
         "seperator",
         "clock",
-        "slash",
-        "date",
-        "seperator",
-        "workspacer",
-        "workspacer1-5",
-        "bar_5",
-        "workspacer2"
+        "text_3",
+        "date"
     ]
     font_scale = 1.0999999828636646
     hover_highlight = false
@@ -50,7 +45,7 @@ order = [ "bar_2", "bar" ]
     radius = 0
     radius_bottom_right = 0
     shadow = false
-    start = [ "Start", "group:g1", "taskbar", "tray" ]
+    start = [ "Start", "spacer_2", "taskbar", "tray" ]
     thickness = 40
 
         [[bar.bar_2.capsule_group]]
@@ -58,13 +53,13 @@ order = [ "bar_2", "bar" ]
         accordion_direction = "end"
         border_width = 1.0
         enabled = true
-        fill = "on_surface"
-        foreground = "surface"
+        fill = "surface_container"
         id = "g1"
-        members = [ "Search", "weather" ]
+        members = [ "leftarr", "workspaces", "rightarr" ]
         opacity = 1.0
-        padding = 6.0
+        padding = 12.0
         radius = 0.0
+        widget_spacing = 0
 
 [control_center]
 show_shortcut_labels = false
@@ -216,6 +211,13 @@ action = "launcher"
 address = "Rawalpindiq"
 auto_locate = true
 
+[lockscreen]
+blur_intensity = 0.0
+edge_smoothness = 0.0
+tint_intensity = 0.0
+transition = [ "wipe" ]
+transition_duration = 800
+
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
@@ -223,8 +225,16 @@ widget_order = [
     "lockscreen-login-box@WL-1",
     "lockscreen-login-box@winit",
     "lockscreen-login-box@eDP-1",
-    "lockscreen-widget-0000000000000001",
-    "lockscreen-widget-0000000000000002"
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000005",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-0000000000000007",
+    "lockscreen-widget-0000000000000008",
+    "lockscreen-widget-0000000000000009",
+    "lockscreen-widget-000000000000000a",
+    "lockscreen-widget-000000000000000b"
 ]
 
     [lockscreen_widgets.grid]
@@ -262,10 +272,10 @@ widget_order = [
         show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 128.0
+    box_width = 810.0
     cx = 960.0
-    cy = 975.0
+    cy = 1004.0
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -279,16 +289,16 @@ widget_order = [
         center_password_text = true
         input_opacity = 1.0
         input_radius = 0.0
-        layout = "compact"
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = false
         show_login_button = true
-        show_media = true
-        show_media_controls = true
+        show_media = false
+        show_media_controls = false
         show_password_reveal = false
         show_session_buttons = true
         show_unlock_hint = false
-        show_weather = true
+        show_weather = false
 
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
     box_height = 196.0
@@ -319,37 +329,186 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
-    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-    box_height = 480.0
-    box_width = 640.0
-    cx = 960.0
-    cy = 524.0
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 500.7769775390625
+    cy = 346.67648315429688
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.0
-    type = "clock"
+    rotation = -0.2617993950843811
+    type = "label"
 
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
-        background_opacity = 0.0
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background_color = "primary"
+        background_opacity = 1.0
         background_padding = 0
         background_radius = 0
-        font_family = "Mojangles"
+        color = "on_surface"
+        title = ""
 
-    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 400.0
+    box_width = 624.0
+    cx = 540.9493408203125
+    cy = 493.93670654296875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        background_opacity = 1.0
+        background_padding = 32
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
     box_height = 32.0
+    box_width = 80.0
+    cx = 485.22186279296875
+    cy = 300.84161376953125
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background_color = "primary"
+        background_opacity = 1.0
+        background_padding = 32
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
+    box_height = 320.0
+    box_width = 256.0
+    cx = 384.0
+    cy = 540.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
+        background = true
+        background_opacity = 1.0
+        background_padding = 0
+        background_radius = 0
+        forecast_days = 6
+        show_forecast = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 304.0
+    box_width = 288.0
+    cx = 680.7344970703125
+    cy = 459.12469482421875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background_opacity = 1.0
+        background_radius = 0
+        layout = "vertical"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
+    box_height = 240.0
+    box_width = 448.0
+    cx = 1264.0
+    cy = 700.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.2617993950843811
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
+        background_opacity = 1.0
+        background_padding = 28
+        background_radius = 0
+        font_family = "Mojangles"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000008]
+    box_height = 32.0
+    box_width = 80.0
+    cx = 1290.7781982421875
+    cy = 581.80755615234375
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000008.settings]
+        background_color = "primary"
+        background_opacity = 1.0
+        background_radius = 0
+        opacity = 1.0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
+    box_height = 288.0
     box_width = 368.0
-    cx = 959.0
-    cy = 940.0
+    cx = 1181.0
+    cy = 284.0
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = 0.0
     type = "label"
 
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
-        background = false
-        title = "LOCKED"
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000009.settings]
+        background_opacity = 1.0
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000a]
+    box_height = 32.0
+    box_width = 64.0
+    cx = 1181.0
+    cy = 140.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000a.settings]
+        background_color = "primary"
+        background_opacity = 1.0
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000b]
+    box_height = 256.0
+    box_width = 368.0
+    cx = 1181.0
+    cy = 300.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "calendar"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000b.settings]
+        background_opacity = 1.0
+        background_padding = 0
+        background_radius = 0
+        show_events = false
+        show_events_location = false
+        show_week_numbers = true
+
+[nightlight]
+temperature_day = 5000
 
 [osd.kinds]
 lock_keys = false
@@ -378,6 +537,7 @@ label_backing = 0.40000000000000002
 rows = 1
 
 [plugin_settings."you/start-menu"]
+extra_app_dirs = [ "/run/current-system/sw/share/applications/" ]
 group_names = [ "Daily Use", "Communication", "Entertainment" ]
 menu_placement = "attached"
 most_used_count = 3
@@ -392,7 +552,7 @@ search_files = false
 settings_command = "noctalia msg settings-open"
 
 [plugins]
-enabled = [ "tordex/stdout", "weinguyen/shell-command", "you/start-menu", "you/desktop-icons" ]
+enabled = [ "tordex/stdout", "weinguyen/shell-command", "you/desktop-icons", "you/start-menu" ]
 
     [[plugins.source]]
     kind = "git"
@@ -410,7 +570,7 @@ enabled = [ "tordex/stdout", "weinguyen/shell-command", "you/start-menu", "you/d
     name = "Files"
 
 [shell]
-app_icon_color = "primary"
+app_icon_color = "on_surface"
 avatar_path = "/home/aeon/Pictures/dino.jpg"
 button_borders = false
 card_borders = false
@@ -490,12 +650,12 @@ show_close_buttons = false
 enabled = false
 
 [theme]
-builtin = "Tokyo-Night"
-community_palette = "One Dark Two"
-custom_palette = "Bearing"
+builtin = "Nord"
+community_palette = "Ayu Green"
+custom_palette = "Verdant"
 mode = "dark"
 source = "custom"
-wallpaper_scheme = "soft"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "luciole", "mango", "qt", "umbriel" ]
@@ -521,26 +681,20 @@ transition = [ "diamond", "disc", "golden", "honeycomb", "melt", "pixel", "strip
     recursive = true
 
     [wallpaper.default]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/a_statue_of_a_man_in_a_park_with_flags.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-p9zql9.jpg"
 
     [wallpaper.last]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/a_statue_of_a_man_in_a_park_with_flags.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-p9zql9.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/a_statue_of_a_man_in_a_park_with_flags.jpg"
-
-[widget.Search]
-capsule = true
-capsule_fill = "on_hover"
-capsule_radius = 0
-color = "surface"
-text = " Search "
-type = "text"
-
-    [widget.Search.actions]
-    left = "exec noctalia msg panel-toggle you/start-menu:menu"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-p9zql9.jpg"
 
 [widget.Start]
+capsule = false
+capsule_fill = "on_surface"
+capsule_foreground = "surface"
+capsule_padding = 1
+capsule_radius = 0
 custom_image = "/home/aeon/Pictures/nix-flake.png"
 custom_image_colorize = true
 scale = 2.0
@@ -597,13 +751,6 @@ show_glyph = false
 show_tooltip = false
 type = "tordex/stdout:bar"
 
-[widget.bar_5]
-cmd = "umbriel workspaces --json | jq -r '[\"🟀\", \"🟄\", \"🟉\", \"🟋\", \"🟎\"][(first(.[] | select(.focused)) | .index) - 1] // empty'"
-color = "tertiary"
-show_glyph = false
-show_tooltip = false
-type = "tordex/stdout:bar"
-
 [widget.bar_6]
 cmd = "~/Documents/wallget.sh"
 interval = 59
@@ -646,10 +793,19 @@ custom_image_colorize = true
 glyph = "brand-windows-filled"
 scale = 1.75
 
+[widget.leftarr]
+color = "secondary"
+text = "<"
+type = "text"
+
+    [widget.leftarr.actions]
+    left = "exec umbriel msg workspace-previous"
+
 [widget.media]
 capsule = true
 capsule_fill = "surface"
 capsule_padding = 8
+min_length = 78
 scale = 1.2
 
 [widget.network]
@@ -658,34 +814,35 @@ icon_color = "secondary"
 [widget.notifications]
 capsule_opacity = 0.5
 
+[widget.rightarr]
+color = "secondary"
+text = ">"
+type = "text"
+
+    [widget.rightarr.actions]
+    left = "exec umbriel msg workspace-next"
+
 [widget.screenshot]
 scale = 1.2
 
 [widget.seperator]
-text = "·"
+scale = 1.1000000000000001
+text = "│"
 type = "text"
 
 [widget.settings]
 scale = 1.2
 
-[widget.slash]
-text = "|"
-type = "text"
-
-[widget.spacer_1]
-length = 400
-type = "spacer"
-
-[widget.spacer_3]
-length = 15
+[widget.spacer_2]
+length = 10
 type = "spacer"
 
 [widget.taskbar]
+capsule = false
 capsule_radius = 0
 hide_empty_workspaces = true
 icon_scale = 1.7000000000000002
 item_spacing = 12
-minimal = true
 pinned = [
     "floorp",
     "dev.noctalia.luciole",
@@ -699,14 +856,15 @@ pinned = [
     "sonora"
 ]
 pinned_opacity = 1.0
-show_workspace_label = false
 window_title_max_width = 60
-workspace_group_capsule = false
-workspace_label_placement = "inside"
 
 [widget.text_2]
 color = "primary"
 text = "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+type = "text"
+
+[widget.text_3]
+text = "·"
 type = "text"
 
 [widget.theme-switcher]
@@ -733,22 +891,10 @@ type = "noctalia/wallhaven:wallhaven"
 
 [widget.wallpaper]
 color = "primary"
-glyph = "ballpen"
+glyph = "photo-hexagon"
 
 [widget.widget]
 type = "ezio-noir/umbriel-submap:widget"
-
-[widget.workspacer]
-text = "Active: "
-type = "text"
-
-[widget.workspacer1-5]
-text = "⤙"
-type = "text"
-
-[widget.workspacer2]
-text = "⤚"
-type = "text"
 
 [widget.workspaces]
 active_pill_size = 2.0
@@ -756,10 +902,13 @@ anchor = true
 capsule_fill = "shadow"
 capsule_padding = 8
 capsule_radius = 0
+change_color_on_hover = false
+empty_color = "primary"
+focused_color = "on_surface"
 label_source = "name"
-max_label_chars = 5
 monitors = [ "*" ]
 occupied_color = "tertiary"
+separator = "│"
 show_icons = false
 show_tooltip = false
 style = "minimal"

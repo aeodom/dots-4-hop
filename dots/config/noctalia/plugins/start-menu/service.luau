@@ -13,7 +13,7 @@ local TICK_ICONS = 20          -- ms between icon slices while icons are pending
 local TICK_IDLE = 30000        -- ms between "did an applications folder change?" checks
 local SLICE_MS = 6             -- wall-clock budget per icon slice
 local PUBLISH_EVERY = 30       -- publish the icon map after this many newly resolved icons
-local ICON_PX = 32
+local ICON_PX = 48
 
 -- $1 $2: preferred locales, $3: output file, rest: application folders in precedence order.
 local SCRIPT = [==[
