@@ -135,10 +135,8 @@ def stats_sampler():
 
 
 DEFAULT_COLORS_CANDIDATES = [
-    os.path.expanduser("~/web-project/sonder-newtab-extension/css/noctalia-colors.css"),
-    os.path.expanduser("~/.config/sonder/noctalia-colors.css"),
+    os.path.expanduser("~/.config/aether/noctalia-colors.css"),
     os.path.expanduser("~/.local/share/noctalia/colors.css"),
-    "/home/kabir/web-project/sonder-newtab-extension/css/noctalia-colors.css",
 ]
 NOCTALIA_COLORS_PATH = os.environ.get("NOCTALIA_COLORS_PATH")
 if not NOCTALIA_COLORS_PATH:
@@ -147,7 +145,7 @@ if not NOCTALIA_COLORS_PATH:
             NOCTALIA_COLORS_PATH = cand
             break
     if not NOCTALIA_COLORS_PATH:
-        NOCTALIA_COLORS_PATH = DEFAULT_COLORS_CANDIDATES[0]
+        NOCTALIA_COLORS_PATH = os.path.expanduser("~/.config/aether/noctalia-colors.css")
 
 
 def read_system_info():
