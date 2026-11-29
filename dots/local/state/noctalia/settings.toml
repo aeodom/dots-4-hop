@@ -18,7 +18,7 @@ order = [ "bar_2", "bar" ]
     thickness = 10
 
     [bar.bar_2]
-    center = [ "group:g1" ]
+    center = [ "leftarr", "stars", "rightarr" ]
     enabled = true
     end = [
         "wallpaper",
@@ -47,19 +47,6 @@ order = [ "bar_2", "bar" ]
     shadow = false
     start = [ "Start", "spacer_2", "taskbar", "tray" ]
     thickness = 40
-
-        [[bar.bar_2.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border_width = 1.0
-        enabled = true
-        fill = "surface_container"
-        id = "g1"
-        members = [ "leftarr", "workspaces", "rightarr" ]
-        opacity = 1.0
-        padding = 12.0
-        radius = 0.0
-        widget_spacing = 0
 
 [control_center]
 show_shortcut_labels = false
@@ -201,7 +188,6 @@ show_dots = true
 smart_auto_hide = true
 
 [hooks]
-colors_changed = "python3 /home/aeon/.local/bin/sonder-stats-server.py"
 wallpaper_changed = "noctalia msg plugin tordex/stdout:bar all update"
 
 [hot_corners.top_left]
@@ -536,6 +522,15 @@ hit_opacity = 0.0
 label_backing = 0.40000000000000002
 rows = 1
 
+[plugin_settings."you/star-workspaces"]
+active_color = "primary"
+capsule_color = "surface_container_high"
+click_action = "overview"
+height = 28
+inactive_color = "primary"
+inactive_opacity = 0.5
+length = 170
+
 [plugin_settings."you/start-menu"]
 extra_app_dirs = [ "/run/current-system/sw/share/applications/" ]
 group_names = [ "Daily Use", "Communication", "Entertainment" ]
@@ -552,7 +547,7 @@ search_files = false
 settings_command = "noctalia msg settings-open"
 
 [plugins]
-enabled = [ "tordex/stdout", "weinguyen/shell-command", "you/desktop-icons", "you/start-menu" ]
+enabled = [ "tordex/stdout", "weinguyen/shell-command", "you/start-menu", "you/star-workspaces", "you/desktop-icons" ]
 
     [[plugins.source]]
     kind = "git"
@@ -578,7 +573,7 @@ circular_avatar = false
 corner_radius_scale = 0.0
 font_family = "Iosevka Nerd Font Propo"
 input_borders = false
-panel_anchor_bar = "bar"
+panel_anchor_bar = "bar_2"
 popup_borders = false
 popup_shadows = false
 show_close_buttons = false
@@ -650,11 +645,11 @@ show_close_buttons = false
 enabled = false
 
 [theme]
-builtin = "Nord"
-community_palette = "Ayu Green"
-custom_palette = "Verdant"
+builtin = "Ayu"
+community_palette = "WeebPunk"
+custom_palette = "Yavin"
 mode = "dark"
-source = "custom"
+source = "community"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
@@ -681,13 +676,13 @@ transition = [ "diamond", "disc", "golden", "honeycomb", "melt", "pixel", "strip
     recursive = true
 
     [wallpaper.default]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-p9zql9.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-qr556l.jpg"
 
     [wallpaper.last]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-p9zql9.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-qr556l.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-p9zql9.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-qr556l.jpg"
 
 [widget.Start]
 capsule = false
@@ -794,9 +789,11 @@ glyph = "brand-windows-filled"
 scale = 1.75
 
 [widget.leftarr]
-color = "secondary"
-text = "<"
-type = "text"
+color = "primary"
+label = "<"
+scale = 1.1000000000000001
+show_glyph = false
+type = "custom_button"
 
     [widget.leftarr.actions]
     left = "exec umbriel msg workspace-previous"
@@ -815,9 +812,11 @@ icon_color = "secondary"
 capsule_opacity = 0.5
 
 [widget.rightarr]
-color = "secondary"
-text = ">"
-type = "text"
+color = "primary"
+label = ">"
+scale = 1.1000000000000001
+show_glyph = false
+type = "custom_button"
 
     [widget.rightarr.actions]
     left = "exec umbriel msg workspace-next"
@@ -836,6 +835,11 @@ scale = 1.2
 [widget.spacer_2]
 length = 10
 type = "spacer"
+
+[widget.stars]
+capsule_radius = 0
+scale = 1.2
+type = "you/star-workspaces:stars"
 
 [widget.taskbar]
 capsule = false

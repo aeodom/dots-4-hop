@@ -14,6 +14,11 @@
     gpu-screen-recorder.enable = true;
   };
 
+  security.polkit = {
+    enable = true;
+    enablePkexecWrapper = true;
+  };
+
   environment.systemPackages = with pkgs; [
     xwayland-satellite
     brightnessctl
