@@ -1,0 +1,94 @@
+id           = "you/star-workspaces"       # change "you" to your own handle if you publish this
+name         = "Star Workspaces"
+version      = "0.1.0"
+plugin_api   = 54                           # compositor.subscribe (54) and umbriel.action (45); needs Noctalia >= 5.6.0
+author       = "you"
+license      = "MIT"
+icon         = "stars"
+description  = "Workspace indicator for the Umbriel compositor: five stars (3 to 7 points) in a diamond capsule."
+tags         = ["bar", "workspaces", "umbriel"]
+
+# ───────────────────────── settings ─────────────────────────
+
+[[setting]]
+key             = "height"
+type            = "int"
+label_key       = "settings.height.label"
+description_key = "settings.height.description"
+default         = 26
+min             = 12
+max             = 48
+
+[[setting]]
+key             = "length"
+type            = "int"
+label_key       = "settings.length.label"
+description_key = "settings.length.description"
+default         = 0
+min             = 0
+max             = 400
+
+[[setting]]
+key             = "capsule_color"
+type            = "string"
+label_key       = "settings.capsule_color.label"
+description_key = "settings.color.description"
+default         = "secondary"
+
+[[setting]]
+key             = "active_color"
+type            = "string"
+label_key       = "settings.active_color.label"
+description_key = "settings.color.description"
+default         = "surface"
+
+[[setting]]
+key             = "inactive_color"
+type            = "string"
+label_key       = "settings.inactive_color.label"
+description_key = "settings.color.description"
+default         = "on_secondary"
+
+[[setting]]
+key       = "inactive_opacity"
+type      = "double"
+label_key = "settings.inactive_opacity.label"
+default   = 0.6
+min       = 0.15
+max       = 1.0
+step      = 0.05
+
+[[setting]]
+key             = "show_occupied"
+type            = "bool"
+label_key       = "settings.show_occupied.label"
+description_key = "settings.show_occupied.description"
+default         = false
+
+[[setting]]
+key             = "scroll_switch"
+type            = "bool"
+label_key       = "settings.scroll_switch.label"
+default         = true
+
+[[setting]]
+key       = "scroll_reverse"
+type      = "bool"
+label_key = "settings.scroll_reverse.label"
+default   = false
+
+[[setting]]
+key       = "click_action"
+type      = "select"
+label_key = "settings.click_action.label"
+default   = "none"
+options = [
+  { value = "none",     label_key = "settings.click_action.none" },
+  { value = "overview", label_key = "settings.click_action.overview" },
+]
+
+# ───────────────────────── entry ─────────────────────────
+
+[[widget]]
+id    = "stars"
+entry = "widget.luau"

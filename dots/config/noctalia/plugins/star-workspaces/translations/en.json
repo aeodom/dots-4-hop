@@ -1,0 +1,24 @@
+{
+  "settings.height.label": "Height (px)",
+  "settings.height.description": "Thickness of the diamond across the bar. The bar's own capsule is about 76% of the bar height; 26 suits a 34 px bar.",
+  "settings.length.label": "Length (px)",
+  "settings.length.description": "0 works it out from the height (3.8 times). Longer diamonds add empty tip rather than bigger stars.",
+  "settings.capsule_color.label": "Diamond colour",
+  "settings.active_color.label": "Active star colour",
+  "settings.inactive_color.label": "Other stars colour",
+  "settings.color.description": "A palette role such as secondary, surface or on_secondary, or a #rrggbb value.",
+  "settings.inactive_opacity.label": "Other stars opacity",
+  "settings.show_occupied.label": "Brighten workspaces that have windows",
+  "settings.show_occupied.description": "Stars of workspaces with windows are drawn a little stronger than empty ones.",
+  "settings.scroll_switch.label": "Scroll to switch workspace",
+  "settings.scroll_reverse.label": "Reverse scroll direction",
+  "settings.click_action.label": "Click action",
+  "settings.click_action.none": "Nothing",
+  "settings.click_action.overview": "Toggle the Umbriel overview",
+
+  "tooltip.workspace": "Workspace {n} of {count}",
+  "tooltip.named": "Workspace {n}: {name}",
+  "tooltip.none": "No active workspace",
+  "tooltip.waiting": "Waiting for Umbriel…",
+  "tooltip.unsupported": "Star Workspaces needs the Umbriel compositor"
+}

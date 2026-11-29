@@ -1,0 +1,1 @@
+- Chrome is managed by nix in `nixos/home/floorp.nix` and stored in `nixos/home/config/floorp/`

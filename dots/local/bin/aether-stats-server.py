@@ -150,6 +150,39 @@ if not NOCTALIA_COLORS_PATH:
         NOCTALIA_COLORS_PATH = DEFAULT_COLORS_CANDIDATES[0]
 
 
+def read_system_info():
+    # Linux uptime from /proc/uptime.
+    try:
+        with open("/proc/uptime", "r") as f:
+            seconds = int(float(f.read().split()[0]))
+        days, rem = divmod(seconds, 86400)
+        hours, rem = divmod(rem, 3600)
+        minutes, _ = divmod(rem, 60)
+        if days:
+            uptime = f"{days}d {hours:02d}h {minutes:02d}m"
+        else:
+            uptime = f"{hours:02d}h {minutes:02d}m"
+    except Exception:
+        uptime = "unknown"
+
+    # Prefer an explicit override, then the desktop session environment.
+    wm = os.environ.get("AETHER_WM") or os.environ.get("XDG_CURRENT_DESKTOP") or os.environ.get("DESKTOP_SESSION")
+    if not wm:
+        wm = "Wayland" if os.environ.get("WAYLAND_DISPLAY") else "unknown"
+    wm = wm.split(":", 1)[0].replace(";", "/")
+
+    os_name = "Linux"
+    try:
+        with open("/etc/os-release", "r") as f:
+            for line in f:
+                if line.startswith("PRETTY_NAME="):
+                    os_name = line.split("=", 1)[1].strip().strip('"')
+                    break
+    except Exception:
+        pass
+    return {"uptime": uptime, "wm": wm, "os": os_name}
+
+
 class StatsHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(204)
@@ -167,6 +200,15 @@ class StatsHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_cors_headers()
             self.send_header("Content-Type", "text/css; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+            self.end_headers()
+            self.wfile.write(body)
+        elif clean_path == "/system":
+            body = json.dumps(read_system_info()).encode("utf-8")
+            self.send_response(200)
+            self.send_cors_headers()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
             self.end_headers()
