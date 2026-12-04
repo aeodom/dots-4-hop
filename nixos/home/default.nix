@@ -5,9 +5,10 @@
     ./fish.nix
     ./starship.nix
     ./lazyvim.nix
+    ./git.nix
 
-    ./fastfetch.nix
-    ./ghostty.nix
+    #./ghostty.nix
+    ./foot.nix
     ./gtk.nix
     ./umbriel.nix
     ./floorp.nix

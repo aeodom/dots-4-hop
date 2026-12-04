@@ -1,3 +1,7 @@
 [theme.templates.user.sonder-newtab]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/aether.css"
 output_path = "/home/aeon/.config/aether/noctalia-colors.css"
+
+[theme.templates.user.aeonix]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/aeonix-theme.toml"
+output_path = "/home/aeon/.config/aeonix/theme.toml"

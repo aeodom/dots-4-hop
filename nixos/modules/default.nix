@@ -27,5 +27,6 @@
     ./programs/apps.nix
     ./programs/python.nix
     ./programs/compat.nix
+    ./programs/misc.nix
   ];
 }

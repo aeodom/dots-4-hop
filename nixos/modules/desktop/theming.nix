@@ -11,6 +11,7 @@
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
     papirus-icon-theme
+    quintom-cursor-theme
     gtk3
     gtk4
     adw-gtk3

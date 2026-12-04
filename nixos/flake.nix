@@ -14,6 +14,7 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
     sonora.url = "github:sonorahq/sonora/stable";
+    aeonix.url = "github:aeodom/aeonix-cli";
   };
 
   outputs = { nixpkgs, ... }@inputs: {

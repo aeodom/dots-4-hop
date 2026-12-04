@@ -1,6 +1,6 @@
 {
   keybinds = {
-    "Mod+Return" = "spawn ghostty";
+    "Mod+Return" = "spawn foot";
     "Mod+B" = "spawn floorp";
     "Mod+E" = "spawn luciole";
     "Alt+Z" = "spawn gsr-ui";

@@ -19,6 +19,16 @@ in
     whatsapp = webApp "WhatsApp" "https://web.whatsapp.com/" "whatsapp";
     youtube = webApp "YouTube" "https://www.youtube.com" "youtube";
 
+    footclient = {
+      name = "Foot Client";
+      noDisplay = true;
+    };
+
+    "foot-server" = {
+      name = "Foot Server";
+      noDisplay = true;
+    };
+
     "dev.noctalia.luciole" = {
       name = "Luciole";
       genericName = "File Manager";

@@ -50,7 +50,8 @@ order = [ "bar_2", "bar" ]
 
 [control_center]
 show_shortcut_labels = false
-width = 800
+sidebar = "full"
+sidebar_section = "full"
 
     [[control_center.shortcuts]]
     type = "clipboard"
@@ -63,6 +64,12 @@ width = 800
 
     [[control_center.shortcuts]]
     type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "dark_mode"
 
 [desktop_widgets]
 schema_version = 2
@@ -496,8 +503,11 @@ widget_order = [
 [nightlight]
 temperature_day = 5000
 
-[osd.kinds]
-lock_keys = false
+[osd]
+background_opacity = 0.99999997764825821
+
+    [osd.kinds]
+    lock_keys = false
 
 [plugin_settings."avivbintangaringga/nix-monitor"]
 generation_check_interval = 100
@@ -547,7 +557,7 @@ search_files = false
 settings_command = "noctalia msg settings-open"
 
 [plugins]
-enabled = [ "tordex/stdout", "weinguyen/shell-command", "you/start-menu", "you/star-workspaces", "you/desktop-icons" ]
+enabled = [ "tordex/stdout", "weinguyen/shell-command", "you/star-workspaces", "you/start-menu", "you/desktop-icons" ]
 
     [[plugins.source]]
     kind = "git"
@@ -574,6 +584,7 @@ corner_radius_scale = 0.0
 font_family = "Iosevka Nerd Font Propo"
 input_borders = false
 panel_anchor_bar = "bar_2"
+polkit_agent = true
 popup_borders = false
 popup_shadows = false
 show_close_buttons = false
@@ -645,28 +656,16 @@ show_close_buttons = false
 enabled = false
 
 [theme]
-builtin = "Ayu"
-community_palette = "WeebPunk"
-custom_palette = "Yavin"
+builtin = "Gruvbox"
+community_palette = "Peche"
+custom_palette = "Verdant"
 mode = "dark"
-source = "community"
-wallpaper_scheme = "m3-tonal-spot"
+source = "custom"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "luciole", "mango", "qt", "umbriel" ]
-    community_ids = [
-        "sonora",
-        "pywalfox",
-        "discord",
-        "lazyvim",
-        "neovim",
-        "zed",
-        "vicinae",
-        "papirus-icons",
-        "lsd",
-        "starship",
-        "tuios"
-    ]
+    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "ghostty", "kcolorscheme", "luciole", "mango", "qt", "umbriel" ]
+    community_ids = [ "sonora", "pywalfox", "discord", "lazyvim", "neovim", "zed", "papirus-icons", "lsd", "starship", "tuios" ]
 
 [wallpaper]
 directory = "/home/aeon/Pictures/Wallpapers"
@@ -676,13 +675,13 @@ transition = [ "diamond", "disc", "golden", "honeycomb", "melt", "pixel", "strip
     recursive = true
 
     [wallpaper.default]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-qr556l.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-5y3571.jpg"
 
     [wallpaper.last]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-qr556l.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-5y3571.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-qr556l.jpg"
+    path = "/home/aeon/Pictures/Wallpapers/Miscellaneous/wallhaven-5y3571.jpg"
 
 [widget.Start]
 capsule = false
@@ -850,14 +849,14 @@ item_spacing = 12
 pinned = [
     "floorp",
     "dev.noctalia.luciole",
-    "com.mitchellh.ghostty",
-    "dev.zed.Zed",
+    "foot",
     "google-drive",
     "vesktop",
     "whatsapp",
     "youtube",
     "spotify",
-    "sonora"
+    "sonora",
+    "dev.zed.Zed"
 ]
 pinned_opacity = 1.0
 window_title_max_width = 60

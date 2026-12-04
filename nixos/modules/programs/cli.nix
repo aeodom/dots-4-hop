@@ -1,9 +1,13 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
+  imports = [
+    inputs.aeonix.nixosModules.default
+  ];
+
   programs = {
     fish.enable = true;
-    git.enable = true;
+    aeonix.enable = true;
     neovim.enable = true;
   };
 

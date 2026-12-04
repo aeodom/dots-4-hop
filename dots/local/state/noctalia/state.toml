@@ -13,7 +13,7 @@ color_numbering = "0.96,0.2,0.28,1"
 color_rectangle = "0.96,0.2,0.28,1"
 color_text = "0.2,0.55,1,1"
 fill = "off"
-tool = "brush"
+tool = "crop"
 toolbar_positions = "{}"
 width_arrow = "6"
 width_blur = "32"
@@ -40,8 +40,8 @@ calendar_credentials_v1 = true
 sort = "name_asc"
 
 [theme_templates]
-applied_builtin_ids = "btop ghostty gtk3 gtk4 kcolorscheme luciole mango qt umbriel"
-applied_community_ids = "discord lazyvim lsd neovim papirus-icons pywalfox sonora starship tuios vicinae zed"
+applied_builtin_ids = "btop foot ghostty gtk3 gtk4 kcolorscheme luciole mango qt umbriel"
+applied_community_ids = "discord lazyvim lsd neovim papirus-icons pywalfox sonora starship tuios zed"
 
 [wallpaper_panel]
 flatten = false
